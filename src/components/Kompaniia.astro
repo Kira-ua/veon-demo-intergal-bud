@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import { asset } from "../data/projects";
+---
+<Section id="kompaniia">
+  <div class="container"><h2>4,9&nbsp;млн&nbsp;м² за&nbsp;23&nbsp;роки</h2></div>
+  <figure class="worker">
+    <img src={asset("img/company-1440.webp")} srcset={`${asset("img/company-800.webp")} 800w, ${asset("img/company-1440.webp")} 1440w, ${asset("img/company-2200.webp")} 2200w`} sizes="100vw" width="2200" height="1469" loading="lazy" alt="Робітник в’яже арматуру на будівництві Kaskad Residence" />
+    <figcaption class="container caption">Kaskad Residence, фото: листопад 2026</figcaption>
+  </figure>
+  <div class="container proof">
+    <p class="proof__main">117 реалізованих проєктів, понад 35&nbsp;000 родин придбали житло. За&nbsp;даними компанії.</p>
+    <div class="proof__more">
+      <p><strong>105&nbsp;185&nbsp;м²</strong> житла введено в Києві у 2025 році, за даними <a href="https://minfin.com.ua/ua/realty/ratings/" rel="noopener" target="_blank">«Мінфіну»<span class="visually-hidden"> (нова вкладка)</span></a>.</p>
+      <p>Нагороди 2026 року: IBUILD і BIP Global Awards.</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(#kompaniia) { padding-bottom: var(--space-8); }
+  h2 { font-size: clamp(44px, 9vw, 128px); line-height: 1; }
+  .worker { margin-top: var(--space-5); }
+  .worker img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 38% 50%; }
+  .worker .caption { margin-top: var(--space-2); }
+  .proof { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+  .proof__main { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3vw, 44px); line-height: 1.1; text-wrap: balance; }
+  .proof__more { display: grid; gap: var(--space-4); align-content: start; }
+  .proof__more a:hover { color: var(--color-action); }
+  @media (min-width: 900px) {
+    :global(#kompaniia) { padding-bottom: var(--space-10); }
+    .worker { margin-top: var(--space-6); }
+    .worker img { aspect-ratio: auto; height: clamp(480px, 46vw, 760px); object-position: 50% 42%; }
+    .proof { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); margin-top: var(--space-7); }
+    .proof__main { max-width: 28ch; }
+  }
+</style>

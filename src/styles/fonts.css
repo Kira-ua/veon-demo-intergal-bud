@@ -1,0 +1,10 @@
+/* Sofia Sans and Sofia Sans Condensed, SIL Open Font License 1.1 (public/fonts/OFL-*.txt). Self-hosted, cyrillic + latin subsets.
+   The original draws Bulgarian letterforms by default and keeps the forms used in Ukraine (д, т, в, л, г…) behind a language feature that is not declared for "uk".
+   In the two cyrillic files those forms are mapped as the default ones; outlines are unchanged. */
+@font-face { font-family: "Sofia Sans"; font-style: normal; font-display: swap; font-weight: 1 1000; src: url("../assets/fonts/sofia-sans-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+2116; }
+@font-face { font-family: "Sofia Sans"; font-style: normal; font-display: swap; font-weight: 1 1000; src: url("../assets/fonts/sofia-sans-latin-wght-normal.woff2") format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+2BC, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+20AC, U+2212; }
+@font-face { font-family: "Sofia Sans Condensed"; font-style: normal; font-display: swap; font-weight: 1 1000; src: url("../assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+2116; }
+@font-face { font-family: "Sofia Sans Condensed"; font-style: normal; font-display: swap; font-weight: 1 1000; src: url("../assets/fonts/sofia-sans-condensed-latin-wght-normal.woff2") format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+2BC, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+20AC, U+2212; }
+/* Fallbacks scaled to the width of the web fonts, so late font loading does not shift the first screen */
+@font-face { font-family: "Sofia Condensed Fallback"; font-weight: 700 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Bold"); size-adjust: 73.3%; ascent-override: 128%; descent-override: 36%; line-gap-override: 0%; }
+@font-face { font-family: "Sofia Text Fallback"; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica"); size-adjust: 93.7%; }

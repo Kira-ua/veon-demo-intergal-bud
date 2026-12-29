@@ -1,0 +1,68 @@
+---
+import FutureLink from "./FutureLink.astro";
+const soon = "Розділ у розробці";
+const socials = [
+  ["Instagram", "https://www.instagram.com/intergal_bud/"],
+  ["Facebook", "https://www.facebook.com/IntergalBud"],
+  ["YouTube", "https://www.youtube.com/channel/UCf9rjyUqLlwyDiBgdEH5hVg"],
+  ["TikTok", "https://www.tiktok.com/@intergal_bud"],
+];
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <nav aria-label="Проєкти">
+        <h2>Проєкти</h2>
+        <ul>
+          <li><a href="#pidbir">Підбір комплексу</a></li>
+          <li><a href="#intergal-city">INTERGAL CITY</a></li>
+          <li><FutureLink note={soon}>Комерційна нерухомість</FutureLink></li>
+          <li><FutureLink note={soon}>Паркомісця</FutureLink></li>
+        </ul>
+      </nav>
+      <nav aria-label="Покупцю">
+        <h2>Покупцю</h2>
+        <ul>
+          <li><a href="#umovy">Умови придбання</a></li>
+          <li><a href="#remont">Ремонт</a></li>
+          <li><FutureLink note={soon}>Хід будівництва</FutureLink></li>
+          <li><FutureLink note={soon}>Підтримка мешканців</FutureLink></li>
+        </ul>
+      </nav>
+      <nav aria-label="Компанія">
+        <h2>Компанія</h2>
+        <ul>
+          <li><a href="#kompaniia">Про компанію</a></li>
+          <li><a href="#kontakty">Контакти</a></li>
+          <li><FutureLink note={soon}>Новини</FutureLink></li>
+          <li><FutureLink note={soon}>EN</FutureLink></li>
+        </ul>
+      </nav>
+      <nav aria-label="Соцмережі">
+        <h2>Соцмережі</h2>
+        <ul>{socials.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener">{name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}</ul>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <p>ТОВ «Будівельна компанія „Інтергал-Буд“», код ЄДРПОУ 34692645</p>
+      <FutureLink note={soon}>Політика конфіденційності</FutureLink>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-surface); padding-block: var(--space-7) var(--space-5); font-size: var(--text-small); }
+  .footer__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--gap); }
+  h2 { font-size: var(--text-h3); line-height: 1.2; margin-bottom: var(--space-2); }
+  li { line-height: 1.35; }
+  li a, li :global(.future-link) { display: inline-block; padding-block: var(--space-3); text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  li :global(.future-link), .footer__legal { color: var(--color-muted); }
+  .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3) var(--space-6); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-control); }
+  @media (min-width: 900px) {
+    .footer { padding-block: var(--space-8) var(--space-6); }
+    .footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    li a, li :global(.future-link) { padding-block: var(--space-2); }
+    .footer__legal { margin-top: var(--space-7); }
+  }
+</style>

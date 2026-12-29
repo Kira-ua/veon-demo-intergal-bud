@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Pidbir from "../components/Pidbir.astro";
+import IntergalCity from "../components/IntergalCity.astro";
+import Umovy from "../components/Umovy.astro";
+import Remont from "../components/Remont.astro";
+import Kompaniia from "../components/Kompaniia.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+
+const office = (city: string, street: string, phone: string, email: string, weekday: [string, string], saturday: [string, string]) => ({
+  "@type": "LocalBusiness",
+  name: `Інтергал-Буд, центральний відділ продажів, ${city}`,
+  telephone: phone,
+  email,
+  address: { "@type": "PostalAddress", streetAddress: street, addressLocality: city, addressCountry: "UA" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: weekday[0], closes: weekday[1] },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: saturday[0], closes: saturday[1] },
+  ],
+});
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Інтергал-Буд",
+  legalName: "ТОВ «Будівельна компанія «Інтергал-Буд»",
+  taxID: "34692645",
+  sameAs: ["https://www.instagram.com/intergal_bud/", "https://www.facebook.com/IntergalBud", "https://www.youtube.com/channel/UCf9rjyUqLlwyDiBgdEH5hVg", "https://www.tiktok.com/@intergal_bud", "https://t.me/intergal_bud"],
+  department: [
+    office("Київ", "вул. Князів Острозьких, 8", "+380443447187", "info@intergal-bud.com.ua", ["10:00", "19:00"], ["10:00", "17:00"]),
+    office("Львів", "пл. Старий Ринок, 8", "+380987881188", "sales@intergal-bud.com.ua", ["09:00", "19:00"], ["10:00", "15:00"]),
+  ],
+};
+---
+<Base lang="uk" title="Квартири від забудовника в Києві та Львові | Інтергал-Буд" description="Житлові комплекси в Києві та Львові від 42 176 грн/м². Порівняйте ціну, термін і готовність та зателефонуйте у відділ продажу.">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Pidbir />
+  <IntergalCity />
+  <Umovy />
+  <Remont />
+  <Kompaniia />
+  <Kontakty />
+  <Footer slot="footer" />
+</Base>

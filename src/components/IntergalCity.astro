@@ -1,0 +1,52 @@
+---
+import Section from "./Section.astro";
+import { asset, solid } from "../data/projects";
+---
+<Section id="intergal-city" rec="UX-R007">
+  <div class="city">
+    <figure class="city__main">
+      <img src={asset("img/intergal-city-1000.webp")} srcset={`${asset("img/intergal-city-640.webp")} 640w, ${asset("img/intergal-city-1000.webp")} 1000w, ${asset("img/intergal-city-1640.webp")} 1640w`} sizes="(min-width: 900px) 58vw, 100vw" width="1640" height="2050" loading="lazy" alt="Три вежі INTERGAL CITY серед зелені, візуалізація" />
+      <figcaption class="caption">Візуалізація</figcaption>
+    </figure>
+    <div class="city__side">
+      <h2>INTERGAL CITY на&nbsp;Старонаводницькій</h2>
+      <figure class="city__photo">
+        <img src={asset("img/intergal-city-photo-900.webp")} srcset={`${asset("img/intergal-city-photo-480.webp")} 480w, ${asset("img/intergal-city-photo-900.webp")} 900w`} sizes="(min-width: 900px) 360px, 70vw" width="900" height="601" loading="lazy" alt="Скляні фасади INTERGAL CITY на будівництві" />
+        <figcaption class="caption">Фото: листопад 2026</figcaption>
+      </figure>
+      <div class="city__data">
+        <p>Преміум на Печерську: м.&nbsp;Київ, вул.&nbsp;Старонаводницька,&nbsp;16Б</p>
+        <p>Квартири {solid("43–226 м²")}</p>
+        <p class="figure city__price"><span>від</span> 108&nbsp;840 <span>грн/м²</span></p>
+        <a class="btn btn--action city__call" href="tel:+380442329159" aria-label="Подзвонити у відділ продажу INTERGAL CITY: +38 (044) 232-91-59">{solid("+38 (044) 232-91-59")}</a>
+        <p class="caption">Термін завершення уточнюйте у відділі продажу</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(#intergal-city) { background: var(--color-fog); }
+  h2 { font-size: clamp(34px, 4vw, 64px); }
+  .city__main { position: relative; }
+  .city__main img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 78%; }
+  .city__main .caption { padding: var(--space-2) var(--gutter) 0; }
+  .city__side { padding: var(--space-6) var(--gutter) var(--space-8); }
+  .city__photo { width: min(100%, 360px); margin-top: var(--space-5); }
+  .city__photo .caption { margin-top: var(--space-2); }
+  .city__data { margin-top: var(--space-6); }
+  .city__data > p:first-child { max-width: 34ch; }
+  .city__price { margin-top: var(--space-4); font-size: var(--text-figure); line-height: 1; white-space: nowrap; }
+  .city__price span { font-size: var(--text-h3); }
+  .city__call { margin-top: var(--space-5); font-variant-numeric: tabular-nums; }
+  .city__call + .caption { margin-top: var(--space-4); }
+  @media (min-width: 900px) {
+    .city { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-right: max(var(--gutter), calc((100% - var(--container)) / 2)); }
+    .city__main { display: flex; flex-direction: column; }
+    .city__main img { flex: 1; min-height: 860px; aspect-ratio: auto; }
+    .city__main .caption { padding: var(--space-3) 0 var(--space-4) max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+    .city__side { display: flex; flex-direction: column; padding: var(--space-8) 0 var(--space-9) var(--space-6); }
+    .city__photo { margin-top: var(--space-6); }
+    .city__data { margin-top: auto; padding-top: var(--space-7); }
+  }
+</style>

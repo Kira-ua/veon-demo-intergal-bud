@@ -1,0 +1,62 @@
+/* Hallmark · shape: skyline chart over a working list · genre: editorial · theme: custom · job: buy · idea: "Видно, скільки вже збудовано: висота фотографії дорівнює готовності будинку" · vibe: "daylight, building site, dense condensed grotesque, one red field"
+ * paper: #FFFFFF · surface: absolute · accent: #ED1C24 · display: Sofia Sans Condensed · body: Sofia Sans · hero: custom, headline and action stand in the space above four dated site photos whose height is the progress percent · nav: white 76px bar, red logo plaque hanging from the top edge, phone in text · footer: light four-column index · imagery: client photos · signature: a skyline of four photographs, height equals progress
+ * axes: white/condensed-sans/red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, the 5% strip is thin on phones; its photo is a separate crop of the rebar and sparks so it still reads */
+/* Hallmark · waive 7b · surface: absolute declared, contrast pairs pass · white is the paper of the approved concept and the client logo ink, the red field needs a plain white */
+/* Hallmark · waive 39b · every button on the page is 56px, one height · the approved concept sets the 56px button so a phone number is easy to hit on a phone */
+/* Hallmark · waive 44c · custom hero: text stands above the 5% and 40% columns and the photos share one ground line · the empty space over unfinished houses is the idea, not a gap */
+/* Hallmark · waive 49b · INTERGAL CITY link is a real phrase, two lines at most · the premium buyer needs both the name and the district */
+/* Hallmark · dismissed 28a · these images sit below the first screen; the hero photo of City Hub carries fetchpriority high */
+/* Hallmark · dismissed 42 · four short columns follow the approved concept; the page itself ends with the two offices */
+/* Hallmark · dismissed F4 · pressed filter and city toggles are states, not primary buttons */
+/* Design tokens. Source: design/concept.md (veon-concept: colors, fonts). */
+:root {
+  --color-bg: #FFFFFF;
+  --color-text: #17191B;
+  --color-muted: #565D62;
+  --color-control: #7C858B;
+  --color-surface: #F1F3F4;
+  --color-fog: #E3E9EC;
+  --color-brand: #ED1C24;
+  --color-action: #C4121A;
+  --color-action-dark: #9E0D14;
+  --color-accent: #C4121A;
+  --color-accent-ink: #FFFFFF;
+  --color-focus: #17191B;
+
+  --font-display: "Sofia Sans Condensed", "Sofia Condensed Fallback", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Sofia Sans", "Sofia Text Fallback", system-ui, sans-serif;
+
+  --text-h1: clamp(43px, min(5.6vw, 8.2svh), 84px);
+  --text-h2: clamp(36px, 4.4vw, 64px);
+  --text-figure: clamp(40px, 4.2vw, 60px);
+  --text-price: 36px;
+  --text-h3: 24px;
+  --text-lede: 24px;
+  --text-body: 18px;
+  --text-small: 16px;
+  --text-micro: 14px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 96px;
+  --space-10: 144px;
+  --gap: 20px;
+  --gutter: clamp(16px, 5vw, 72px);
+  --container: 1296px;
+
+  --radius: 0;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 200ms;
+  --dur-wipe: 450ms;
+  --dur-grow: 700ms;
+  --header-h: 64px;
+  --z-header: 30;
+}
+@media (min-width: 900px) { :root { --header-h: 76px; } }

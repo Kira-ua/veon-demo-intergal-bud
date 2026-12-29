@@ -1,0 +1,370 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { KLASS, money, projects, solid, src, srcset, tel } from "../data/projects";
+const soon = "Розділ у розробці";
+const first = projects.find((p) => p.id === "sky-avenue")!;
+const sizes = "(min-width: 1320px) 920px, (min-width: 600px) 100vw, 150vw";
+const groups = [
+  { key: "city", label: "Місто", options: [["", "Усі"], ["kyiv", "Київ"], ["lviv", "Львів"]] },
+  { key: "klass", label: "Клас", options: [["", "Усі"], ...Object.entries(KLASS)] },
+  { key: "ready", label: "Готовність", options: [["", "Усі"], ["done", "Введено"], ["2027", "2027"], ["2028", "2028"]] },
+];
+---
+<Section id="pidbir" rec="UX-R003">
+  <div class="container">
+    <h2>15 комплексів у підборі: від&nbsp;42&nbsp;176&nbsp;грн/м²</h2>
+    <div class="layout">
+      <div class="work" data-picker>
+        <div class="filters" role="group" aria-label="Фільтри підбору">
+          {groups.map((g) => (
+            <div class="filter" role="group" aria-label={g.label}>
+              <span class="filter__label" aria-hidden="true">{g.label}</span>
+              {g.options.map(([value, text]) => (
+                <button type="button" class="toggle" data-filter={g.key} data-value={value} aria-pressed={value === "" ? "true" : "false"}>{text}</button>
+              ))}
+            </div>
+          ))}
+          <div class="filter" role="group" aria-label="Сортування за ціною">
+            <span class="filter__label" aria-hidden="true">Ціна</span>
+            <button type="button" class="toggle" data-sort="asc" aria-pressed="true">Спочатку нижча</button>
+            <button type="button" class="toggle" data-sort="desc" aria-pressed="false">Спочатку вища</button>
+          </div>
+        </div>
+        <p class="count" data-count aria-live="polite">15 комплексів</p>
+        <p class="caption hint" data-hint hidden>Комплекси, для яких клас або термін ще треба уточнити, за цим фільтром не показані.</p>
+
+        <ul class="rows" data-rows>
+          {projects.map((p) => (
+            <li class="row" id={`zhk-${p.id}`} data-row data-city={p.city} data-klass={p.klass} data-ready={p.ready} data-price={p.price}
+              data-name={p.name} data-phone={solid(p.phone)} data-tel={tel(p.phone)} data-progress={p.progress}
+              data-viz={src(p.viz)} data-viz-set={srcset(p.viz)} data-viz-pos={p.viz.position}
+              data-photo={p.photo && src(p.photo)} data-photo-set={p.photo && srcset(p.photo)} data-photo-pos={p.photo?.position} data-caption={p.photo?.caption}>
+              <div class="row__price">
+                {p.price
+                  ? <><span class="row__from">від</span> <span class="figure row__sum">{money(p.price)}</span> <span class="row__unit">грн/м²</span></>
+                  : <span class="row__ask">Ціну уточнюйте у відділі продажу</span>}
+              </div>
+              <div class="row__main">
+                <h3><FutureLink note={soon}>{p.name}</FutureLink></h3>
+                <p>{p.address.replace(/, (?=[^,]*$)/, ",\u00a0")}</p>
+                <button type="button" class="row__show" data-show aria-pressed="false" aria-label={`${p.photo ? "Фото" : "Візуалізація"}: ${p.name}`}>{p.photo ? "Фото" : "Візуалізація"}</button>
+              </div>
+              <div class="row__facts">
+                {p.progress && <p class="row__progress">Готовність {p.progress}%</p>}
+                {(p.klass || p.area) && <p>{[p.klass && KLASS[p.klass], p.area && solid(p.area)].filter(Boolean).join(", ")}</p>}
+                <p>{p.term ?? "Термін уточнюйте у відділі продажу"}</p>
+              </div>
+              <div class="row__call">
+                <a href={tel(p.phone)} data-rec={p.id === "hatne" ? "UX-R004" : undefined}>{solid(p.phone)}</a>
+                <span>{p.phoneOwner}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="empty" data-empty hidden>
+          <p class="empty__title">За цими умовами комплексів не знайдено</p>
+          <p>Змініть фільтр або зателефонуйте: підкажемо, що є в продажу.</p>
+          <div class="empty__actions">
+            <button type="button" class="btn btn--action" data-reset>Скинути фільтри</button>
+            <a class="btn btn--line" data-empty-call="lviv" href="tel:+380987881188" hidden>{solid("+38 (098) 788-11-88")}</a>
+            <a class="btn btn--line" data-empty-call="kyiv" href="tel:+380443447187">{solid("+38 (044) 344-71-87")}</a>
+          </div>
+        </div>
+        <button type="button" class="btn btn--line more" data-more hidden>Показати ще 7</button>
+        <p class="caption note">Ціни станом на 29.12.2026. Готовність за даними компанії.</p>
+      </div>
+
+      <aside class="side" data-side aria-label="Обраний комплекс">
+        <div class="viewer" data-viewer data-view="photo" data-rec="SP-R003">
+          <div class="viewer__stage" data-stage>
+            <img class="viewer__photo" data-img="photo" src={src(first.photo!)} srcset={srcset(first.photo!)} sizes={sizes} width={first.photo!.w} height={first.photo!.h} loading="lazy" alt="Sky Avenue, фото з будівництва" style={`object-position:${first.photo!.position}`} />
+          </div>
+          <div class="viewer__switch" data-switch role="group" aria-label="Що показати">
+            <button type="button" class="toggle" data-view-btn="photo" aria-pressed="true">Фото</button>
+            <button type="button" class="toggle" data-view-btn="viz" aria-pressed="false">Візуалізація</button>
+          </div>
+          <p class="viewer__name" data-viewer-name>{first.name}</p>
+          <p class="caption" data-viewer-caption aria-live="polite">{first.photo!.caption}</p>
+          <a class="btn btn--action viewer__call" data-viewer-call href={tel(first.phone)}>{solid(first.phone)}</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Section>
+
+<style>
+  h2 { overflow-wrap: break-word; min-width: 0; }
+  :global(#pidbir) { padding-block: var(--space-8) var(--space-9); }
+  .layout { margin-top: var(--space-6); }
+  .toggle { min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--color-control); background: var(--color-bg); font-size: var(--text-small); line-height: 1.2; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .toggle:hover { background: var(--color-surface); }
+  .toggle:active { transform: translateY(1px); }
+  .toggle[aria-pressed="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); font-weight: 700; }
+  .filters { display: grid; gap: var(--space-2); }
+  .filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+  .filter .toggle { flex: none; padding-inline: var(--space-3); }
+  .filter .toggle:focus-visible { outline-offset: -5px; outline-color: var(--color-control); }
+  .filter__label { flex: none; width: 100%; font-size: var(--text-small); color: var(--color-muted); }
+  :global(html:not(.js)) .filters, :global(html:not(.js)) .row__show, :global(html:not(.js)) .viewer__switch { display: none; }
+  .count { margin-top: var(--space-5); font-weight: 700; }
+  .hint { margin-top: var(--space-1); }
+
+  .rows { margin-top: var(--space-4); border-top: 1px solid var(--color-text); }
+  .row { display: grid; gap: var(--space-2); margin-inline: calc(-1 * var(--space-4)); padding: var(--space-4); border-bottom: 1px solid var(--color-fog); }
+  .row.is-current { background: var(--color-surface); }
+  .rows.is-fresh .row { animation: fresh var(--dur-fast) var(--ease-out); }
+  @keyframes fresh { from { opacity: 0; } to { opacity: 1; } }
+  .row__price { white-space: nowrap; line-height: 1; }
+  .row__sum { font-size: var(--text-price); }
+  .row__from, .row__unit { font-size: var(--text-small); color: var(--color-muted); }
+  .row__ask { display: block; white-space: normal; font-size: var(--text-small); font-weight: 700; line-height: 1.35; max-width: 16ch; }
+  .row p { font-size: var(--text-small); line-height: 1.4; }
+  .row__main p { color: var(--color-muted); }
+  .row__show { min-height: 44px; padding: 0; border: 0; background: none; font-size: var(--text-small); text-decoration: underline; text-underline-offset: .2em; text-align: left; white-space: nowrap; }
+  .row__show:hover { color: var(--color-action); }
+  .row__progress { color: var(--color-action); font-weight: 700; }
+  .row__call a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .row__call a:hover { color: var(--color-action); }
+  .row__call span { display: block; font-size: var(--text-micro); line-height: 1.4; color: var(--color-muted); }
+  .row :global(.viewer) { margin-top: var(--space-2); }
+  @media (max-width: 899px) {
+    .row { grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-4); }
+    .row > * { grid-column: 1 / -1; }
+    .row__main { display: contents; }
+    .row__main > * { grid-column: 1 / -1; }
+    .row__main h3 { margin-top: var(--space-2); }
+    .row__facts { margin-top: var(--space-2); }
+    .row .row__call { order: 1; grid-column: 1; }
+    .row .row__show { order: 2; grid-column: 2; align-self: start; justify-self: end; margin-top: var(--space-1); }
+    .row__call { margin-top: var(--space-1); }
+    .row :global(.viewer) { order: 3; grid-column: 1 / -1; }
+  }
+
+  .empty { padding-block: var(--space-7); border-block: 1px solid var(--color-fog); }
+  .empty__title { font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1.1; margin-bottom: var(--space-3); }
+  .empty__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .more { margin-top: var(--space-5); width: 100%; }
+  .note { margin-top: var(--space-4); }
+
+  .side { margin-top: var(--space-6); }
+  .viewer__stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-fog); }
+  .viewer__stage :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .viewer__stage :global([data-img="viz"]) { clip-path: inset(0); }
+  .viewer[data-animate] .viewer__stage :global([data-img="viz"]) { transition: clip-path var(--dur-wipe) var(--ease-out); }
+  .viewer[data-view="photo"] .viewer__stage :global([data-img="viz"]) { clip-path: inset(100% 0 0 0); }
+  .viewer__switch { display: flex; margin-top: var(--space-2); }
+  .viewer__switch .toggle { flex: 1; }
+  .viewer__name { margin-top: var(--space-4); font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1.1; }
+  .row :global(.viewer__switch + .viewer__name + .caption) { margin-top: var(--space-2); }
+  .viewer__call { width: 100%; margin-top: var(--space-4); font-variant-numeric: tabular-nums; }
+  .row :global(.viewer__name), .row :global(.viewer__call) { display: none; }
+
+  @media (min-width: 700px) {
+    .filter { flex-wrap: nowrap; }
+    .filter .toggle { padding-inline: var(--space-4); }
+    .filter__label { width: 104px; }
+  }
+  @media (min-width: 900px) {
+    .row { padding-bottom: var(--space-2); grid-template-columns: 196px minmax(0, 1fr) minmax(0, 184px) 184px; column-gap: var(--space-4); align-items: start; }
+    .row__price { padding-top: var(--space-1); }
+    .row__call a { min-height: 32px; }
+    .row :global(.viewer) { grid-column: 1 / -1; }
+    .more { width: auto; }
+  }
+  @media (min-width: 1320px) {
+    :global(#pidbir) { padding-block: var(--space-9) var(--space-10); }
+    .layout { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-6); margin-top: var(--space-7); }
+    .side { margin-top: 0; }
+    .viewer { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+    .viewer__stage { aspect-ratio: auto; height: clamp(300px, calc(100svh - var(--header-h) - 270px), 520px); }
+  }
+</style>
+
+<script>
+  const PAGE = 8;
+  const $ = <T extends Element>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
+  const list = $<HTMLElement>("[data-rows]")!;
+  const rows = [...list.querySelectorAll<HTMLElement>("[data-row]")];
+  const count = $<HTMLElement>("[data-count]")!;
+  const hint = $<HTMLElement>("[data-hint]")!;
+  const empty = $<HTMLElement>("[data-empty]")!;
+  const more = $<HTMLButtonElement>("[data-more]")!;
+  const side = $<HTMLElement>("[data-side]")!;
+  const viewer = $<HTMLElement>("[data-viewer]")!;
+  const stage = $<HTMLElement>("[data-stage]", viewer)!;
+  const photo = $<HTMLImageElement>('[data-img="photo"]', viewer)!;
+  const wide = window.matchMedia("(min-width: 1320px)");
+  const state: Record<string, string> = { city: "", klass: "", ready: "" };
+  let sort = "asc";
+  let expanded = false;
+  let current: HTMLElement | null = null;
+
+  const plural = (n: number) => {
+    const d = n % 10, h = n % 100;
+    if (d === 1 && h !== 11) return "комплекс";
+    return d >= 2 && d <= 4 && (h < 12 || h > 14) ? "комплекси" : "комплексів";
+  };
+
+  function render(animate = true) {
+    const price = (r: HTMLElement) => (r.dataset.price ? Number(r.dataset.price) : null);
+    const ordered = [...rows].sort((a, b) => {
+      const x = price(a), y = price(b);
+      if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+      return sort === "asc" ? x - y : y - x;
+    });
+    const found = ordered.filter((r) => Object.entries(state).every(([k, v]) => !v || r.dataset[k] === v));
+    const shown = expanded ? found : found.slice(0, PAGE);
+    ordered.forEach((r) => { list.append(r); r.hidden = !shown.includes(r); });
+    const rest = found.length - shown.length;
+    const filtered = Object.values(state).some(Boolean);
+    count.textContent = rest ? `Показано ${shown.length} із ${found.length} комплексів` : `${filtered ? "Знайдено: " : ""}${found.length} ${plural(found.length)}`;
+    hint.hidden = !(state.klass || state.ready) || !found.length;
+    more.hidden = rest === 0;
+    more.textContent = `Показати ще ${rest}`;
+    empty.hidden = found.length > 0;
+    empty.querySelectorAll<HTMLElement>("[data-empty-call]").forEach((a) => { a.hidden = (a.dataset.emptyCall === "lviv") !== (state.city === "lviv"); });
+    list.hidden = found.length === 0;
+    side.hidden = found.length === 0;
+    if (wide.matches && found.length && (!current || !shown.includes(current))) select(shown[0]!);
+    if (animate) {
+      list.classList.remove("is-fresh");
+      void list.offsetWidth;
+      list.classList.add("is-fresh");
+    }
+  }
+
+  function press(selector: string, on: (b: HTMLElement) => boolean) {
+    document.querySelectorAll<HTMLElement>(selector).forEach((b) => b.setAttribute("aria-pressed", String(on(b))));
+  }
+
+  function put(img: HTMLImageElement, row: HTMLElement, kind: "photo" | "viz") {
+    const d = row.dataset;
+    img.srcset = (kind === "photo" ? d.photoSet : d.vizSet) ?? "";
+    img.src = (kind === "photo" ? d.photo : d.viz) ?? "";
+    img.style.objectPosition = (kind === "photo" ? d.photoPos : d.vizPos) ?? "50% 50%";
+    img.alt = `${d.name}, ${kind === "photo" ? "фото з будівництва" : "візуалізація"}`;
+  }
+
+  function vizImage(row: HTMLElement) {
+    let img = $<HTMLImageElement>('[data-img="viz"]', stage);
+    if (!img) {
+      img = new Image();
+      img.dataset.img = "viz";
+      img.sizes = photo.sizes;
+      stage.append(img);
+    }
+    if (img.dataset.of !== row.id) { put(img, row, "viz"); img.dataset.of = row.id; }
+    return img;
+  }
+
+  async function view(kind: "photo" | "viz") {
+    if (!current) return;
+    const row = current;
+    press("[data-view-btn]", (b) => b.dataset.viewBtn === kind);
+    if (kind === "viz") {
+      const img = vizImage(row);
+      await img.decode().catch(() => undefined);
+      if (current !== row || $('[data-view-btn="viz"]', viewer)?.getAttribute("aria-pressed") !== "true") return;
+    }
+    viewer.dataset.view = kind;
+    $("[data-viewer-caption]", viewer)!.textContent = kind === "viz" ? "Візуалізація" : row.dataset.caption ?? "";
+  }
+
+  function select(row: HTMLElement) {
+    current = row;
+    rows.forEach((r) => {
+      r.classList.toggle("is-current", r === row);
+      $("[data-show]", r)?.setAttribute("aria-pressed", String(r === row));
+    });
+    const d = row.dataset;
+    const hasPhoto = Boolean(d.photo);
+    delete viewer.dataset.animate;
+    $('[data-img="viz"]', stage)?.remove();
+    photo.hidden = !hasPhoto;
+    if (hasPhoto) put(photo, row, "photo");
+    $<HTMLElement>("[data-switch]", viewer)!.hidden = !hasPhoto;
+    $("[data-viewer-name]", viewer)!.textContent = d.name ?? "";
+    const call = $<HTMLAnchorElement>("[data-viewer-call]", viewer)!;
+    call.href = d.tel ?? "";
+    call.textContent = d.phone ?? "";
+    place();
+    if (hasPhoto) void view("photo");
+    else {
+      vizImage(row);
+      viewer.dataset.view = "viz";
+      $("[data-viewer-caption]", viewer)!.textContent = "Візуалізація";
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => { viewer.dataset.animate = ""; }));
+  }
+
+  function clear() {
+    current = null;
+    rows.forEach((r) => { r.classList.remove("is-current"); $("[data-show]", r)?.setAttribute("aria-pressed", "false"); });
+    viewer.hidden = true;
+    side.append(viewer);
+  }
+
+  /** Wide screens: sticky panel beside the list. Narrow: the picture opens inside its row. */
+  function place() {
+    viewer.hidden = false;
+    const home = wide.matches ? side : current;
+    if (home && viewer.parentElement !== home) home.append(viewer);
+  }
+
+  function openHash() {
+    const row = rows.find((r) => `#${r.id}` === location.hash);
+    if (!row) return;
+    reset();
+    expanded = true;
+    render(false);
+    select(row);
+    row.scrollIntoView({ block: "center" });
+  }
+
+  function reset() {
+    Object.keys(state).forEach((k) => { state[k] = ""; });
+    press("[data-filter]", (b) => b.dataset.value === "");
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    const key = b.dataset.filter!;
+    state[key] = b.dataset.value ?? "";
+    expanded = false;
+    press(`[data-filter="${key}"]`, (x) => x === b);
+    render();
+  }));
+  document.querySelectorAll<HTMLElement>("[data-sort]").forEach((b) => b.addEventListener("click", () => {
+    sort = b.dataset.sort!;
+    press("[data-sort]", (x) => x === b);
+    render();
+  }));
+  more.addEventListener("click", () => {
+    const next = PAGE;
+    expanded = true;
+    render(false);
+    list.querySelectorAll<HTMLElement>("[data-row]")[next]?.querySelector<HTMLElement>("[data-show]")?.focus();
+  });
+  $("[data-reset]")?.addEventListener("click", () => { reset(); render(); $<HTMLElement>('[data-filter="city"]')?.focus(); });
+  rows.forEach((r) => {
+    $("[data-show]", r)?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!wide.matches && current === r) clear(); else select(r);
+    });
+    r.addEventListener("click", (e) => {
+      if (wide.matches && !(e.target as Element).closest("a, button")) select(r);
+    });
+  });
+  viewer.querySelectorAll<HTMLElement>("[data-view-btn]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); void view(b.dataset.viewBtn as "photo" | "viz"); }));
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#zhk-"]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (location.hash === a.hash) openHash(); else location.hash = a.hash;
+  }));
+  window.addEventListener("hashchange", openHash);
+  wide.addEventListener("change", () => { if (wide.matches && !current) select(rows.find((r) => !r.hidden)!); else if (current) place(); else clear(); });
+
+  render(false);
+  if (wide.matches) select(document.getElementById("zhk-sky-avenue")!); else clear();
+  openHash();
+</script>

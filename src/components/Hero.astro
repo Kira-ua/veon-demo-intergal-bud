@@ -1,0 +1,107 @@
+---
+import Section from "./Section.astro";
+import { asset, skyline, tel } from "../data/projects";
+---
+<Section id="hero" class="hero" rec="UX-R001,UX-R002">
+  <div class="hero__field">
+    <div class="container hero__inner">
+      <h1 data-rec="SEO-R008">Квартири від забудовника <span class="nowrap">в Києві</span> та Львові: дивіться, скільки вже збудовано</h1>
+      <div class="hero__say">
+        <p>Оберіть комплекс за містом, ціною і терміном.</p>
+        <div class="hero__actions">
+          <a class="btn hero__btn" href="#pidbir">Підібрати комплекс</a>
+          <a class="btn hero__call" href={tel("+38 (044) 344-71-87")}>Подзвонити</a>
+        </div>
+        <a class="hero__premium" href="#intergal-city">INTERGAL CITY, преміум на&nbsp;Печерську</a>
+      </div>
+      <ul class="skyline" data-rec="SP-R001,SP-R002">
+        {skyline.map((s, i) => (
+          <li style={`--p:${s.progress};--i:${i}`}>
+            <a href={`#zhk-${s.id}`} tabindex="-1" aria-hidden="true">
+              <span class="figure skyline__pct">{s.progress}%</span>
+              <picture class="skyline__photo">
+                <source type="image/avif" srcset={`${asset(`img/${s.file}-320.avif`)} 320w, ${asset(`img/${s.file}-640.avif`)} 640w`} sizes="(min-width: 900px) 23vw, 24vw" />
+                <img src={asset(`img/${s.file}-640.webp`)} srcset={`${asset(`img/${s.file}-320.webp`)} 320w, ${asset(`img/${s.file}-640.webp`)} 640w`} sizes="(min-width: 900px) 23vw, 24vw" width={s.w} height={s.h} alt={s.alt} fetchpriority={s.id === "city-hub" ? "high" : undefined} />
+              </picture>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="container ground">
+    <ul>
+      {skyline.map((s) => (
+        <li>
+          <a href={`#zhk-${s.id}`}><span class="ground__name">{s.name}</span><span class="visually-hidden">, готовність {s.progress}%</span></a>
+          <span class="ground__street">{s.street.replace(/, (?=[^,]*$)/, ",\u00a0")}</span>
+          <span class="ground__date">фото: {s.date}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="caption">Висота фото — частка готовності за даними компанії</p>
+  </div>
+</Section>
+
+<style>
+  .hero__field { background: var(--color-brand); color: var(--color-bg); }
+  .hero__field :focus-visible { outline-color: var(--color-bg); }
+  .hero__inner { padding-top: var(--space-5); }
+  h1 { font-size: var(--text-h1); line-height: 1; text-wrap: balance; }
+  .hero__say p { margin-top: var(--space-4); font-size: var(--text-lede); line-height: 1.3; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+  .hero__btn { background: var(--color-bg); color: var(--color-text); }
+  .hero__btn:hover { background: var(--color-fog); }
+  .hero__call { border-color: currentColor; color: inherit; font-size: 20px; }
+  .hero__call:hover { background: var(--color-bg); color: var(--color-text); }
+  .hero__premium { display: inline-block; padding-block: var(--space-3); font-size: 20px; font-weight: 700; line-height: 1.25; }
+
+  .skyline { --scale: 236px; --pct: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); align-items: end; }
+  .skyline a { display: block; color: inherit; text-decoration: none; }
+  .skyline__pct { display: block; height: var(--pct); font-size: 32px; line-height: var(--pct); }
+  .skyline__photo { display: block; height: calc(var(--scale) * var(--p) / 100); overflow: hidden; }
+  .skyline__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .skyline__photo { animation: grow 450ms var(--ease-out) calc(var(--i) * 80ms) backwards; }
+  .skyline__pct { animation: lift 450ms var(--ease-out) calc(var(--i) * 80ms) backwards; }
+  @keyframes grow { from { clip-path: inset(30% 0 0 0); } to { clip-path: inset(0); } }
+  @keyframes lift { from { transform: translateY(calc(var(--scale) * var(--p) / 100 * .3)); } to { transform: none; } }
+
+  .ground { padding-top: var(--space-2); }
+  .ground ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+  .ground li { font-size: var(--text-micro); line-height: 1.3; color: var(--color-muted); }
+  .ground a { display: block; min-height: 40px; color: var(--color-text); text-decoration: none; }
+  .ground a:hover { text-decoration: underline; }
+  .ground__name { overflow-wrap: anywhere; font-size: 15px; font-weight: 700; line-height: 1.25; }
+  .ground__street { display: none; }
+  .ground__date { display: block; }
+  .ground .caption { margin-top: var(--space-3); }
+
+  @media (max-width: 599px) {
+    .hero__btn { flex: 1 1 auto; padding-inline: var(--space-3); }
+    .hero__call { flex: 1 1 auto; padding-inline: var(--space-3); }
+  }
+  @media (min-width: 600px) {
+    .skyline { --scale: 320px; --pct: 52px; gap: var(--gap); }
+    .skyline__pct { font-size: 44px; }
+    .ground ul { gap: var(--gap); }
+    .ground a { min-height: 0; }
+  }
+  @media (min-width: 900px) {
+    :global(#hero) { --ground: 128px; --field: clamp(540px, calc(100svh - var(--header-h) - var(--ground)), 860px); }
+    .hero__inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: var(--gap); height: var(--field); padding-top: var(--space-4); }
+    h1 { grid-area: 1 / 1 / 2 / 4; }
+    .hero__say { grid-area: 2 / 1 / 3 / 2; align-self: start; }
+    .hero__call { display: none; }
+    .hero__premium { margin-top: var(--space-2); }
+    .hero__premium { white-space: normal; }
+    .skyline { display: contents; --pct: 56px; --scale: calc(var(--field) - var(--pct) - var(--space-3)); }
+    .skyline li { grid-row: 1 / 3; grid-column: calc(var(--i) + 1); align-self: end; }
+    .skyline__pct { font-size: 56px; }
+    .skyline__photo, .skyline__pct { animation-duration: var(--dur-grow); }
+    .ground { height: var(--ground); padding-top: var(--space-3); }
+    .ground li { font-size: var(--text-small); line-height: 1.35; }
+    .ground__name { font-size: var(--text-body); }
+    .ground__street { display: block; }
+    .ground .caption { margin-top: var(--space-2); font-size: var(--text-micro); }
+  }
+</style>

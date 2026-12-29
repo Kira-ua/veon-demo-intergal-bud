@@ -1,0 +1,73 @@
+---
+import Section from "./Section.astro";
+import { solid, tel } from "../data/projects";
+const offices = [
+  { id: "kyiv", city: "Київ", phone: "+38 (044) 344-71-87", hours: [["Пн–Пт", "10:00–19:00"], ["Сб", "10:00–17:00"], ["Нд", "вихідний"]], address: "вул. Князів Острозьких, 8", mail: "info@intergal-bud.com.ua", q: "Київ, вулиця Князів Острозьких, 8" },
+  { id: "lviv", city: "Львів", phone: "+38 (098) 788-11-88", hours: [["Пн–Пт", "9:00–19:00"], ["Сб", "10:00–15:00"], ["Нд", "вихідний"]], address: "пл. Старий Ринок, 8", mail: "sales@intergal-bud.com.ua", q: "Львів, площа Старий Ринок, 8" },
+];
+---
+<Section id="kontakty">
+  <div class="container">
+    <h2>Відділи продажу в&nbsp;Києві та&nbsp;Львові</h2>
+    <div class="cities" role="group" aria-label="Місто" data-cities>
+      {offices.map((o, i) => <button type="button" data-city-btn={o.id} aria-pressed={i === 0 ? "true" : "false"}>{o.city}</button>)}
+    </div>
+    <div class="offices">
+      {offices.map((o) => (
+        <div class="office" data-office={o.id}>
+          <h3>{o.city}</h3>
+          <a class="figure office__phone" href={tel(o.phone)}>{solid(o.phone)}</a>
+          <dl>
+            <div><dt>Графік</dt><dd>{o.hours.map(([d, h]) => <span class="hours"><span>{d}</span> {h}</span>)}</dd></div>
+            <div><dt>Адреса</dt><dd>{o.address}<br /><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.q)}`} target="_blank" rel="noopener">Прокласти маршрут<span class="visually-hidden"> до відділу, {o.city} (нова вкладка)</span></a></dd></div>
+            <div><dt>Пошта</dt><dd><a href={`mailto:${o.mail}`}>{o.mail}</a></dd></div>
+          </dl>
+        </div>
+      ))}
+    </div>
+    <p class="news"><a href="https://t.me/intergal_bud" target="_blank" rel="noopener">Новини в Telegram<span class="visually-hidden"> (нова вкладка)</span></a></p>
+  </div>
+</Section>
+
+<style>
+  :global(#kontakty) { padding-block: var(--space-4) var(--space-8); }
+  .cities { display: none; }
+  .offices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); margin-top: var(--space-6); }
+  .office { border-top: 1px solid var(--color-text); padding-top: var(--space-4); }
+  .office__phone { display: inline-block; margin-top: var(--space-3); padding-block: var(--space-1); font-size: clamp(34px, 4.2vw, 60px); line-height: 1.1; white-space: nowrap; text-decoration: none; }
+  .office__phone:hover { color: var(--color-action); }
+  dl { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+  dl > div { display: grid; grid-template-columns: clamp(72px, 22vw, 88px) minmax(0, 1fr); }
+  dt { color: var(--color-muted); }
+  dd a { display: inline-flex; align-items: center; min-height: 44px; margin-block: calc(-1 * var(--space-2)); }
+  dd br + a { margin-top: 0; }
+  dd a:hover { color: var(--color-action); }
+  .hours { display: grid; grid-template-columns: 64px 1fr; font-variant-numeric: tabular-nums; }
+  .news { margin-top: var(--space-6); font-weight: 700; }
+  .news a { display: inline-flex; align-items: center; min-height: 44px; }
+  .news a:hover { color: var(--color-action); }
+  @media (max-width: 899px) {
+    :global(.js) .cities { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--space-5); }
+    .cities button { min-height: 48px; border: 1px solid var(--color-control); background: var(--color-bg); }
+    .cities button:hover { background: var(--color-surface); }
+    .cities button[aria-pressed="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); font-weight: 700; }
+    :global(.js) .offices { margin-top: var(--space-5); }
+    .office.is-off { display: none; }
+  }
+  @media (min-width: 900px) {
+    :global(#kontakty) { padding-block: 0 var(--space-9); }
+    .offices { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); margin-top: var(--space-7); }
+    .office + .office .office__phone { font-size: clamp(32px, 3.4vw, 48px); padding-block: var(--space-2); }
+  }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-city-btn]")];
+  const offices = [...document.querySelectorAll<HTMLElement>("[data-office]")];
+  const show = (id: string) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cityBtn === id)));
+    offices.forEach((o) => o.classList.toggle("is-off", o.dataset.office !== id));
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.cityBtn!)));
+  show("kyiv");
+</script>
